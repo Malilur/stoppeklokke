@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoppeklokke</title>
+
+<style>
+
+body{
+  background-color: rgb(201, 141, 174);  
+}
+
+.buttonDiv{
+    justify-content: space-around;
+}
+
+button{
+    display: grid;
+    width: 200px;
+    height: 100px;
+    display: block;
+    margin: auto;
+    border: purple solid 10px;
+    border-radius: 50px;
+
+}
+
+.intervalsAndTime{
+    display: flex;
+    gap: 30px;
+}
+
+.timeView{
+    flex: 1;
+    font-size: 400px;
+    text-align: center;
+}
+
+.intervalView{
+    flex: 1;
+    font-size: 50px;
+    text-align: center;
+    
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="buttonDiv">
+<button onclick="startTimer()">Start</button>
+<br>
+<button onclick="stopTimer()">Stopp</button>
+<br>
+<button onclick="setRound()" >Runde</button>
+<br>
+<button onclick="resetTime()">Tilbakestill</button>
+</div>
+
+
+<div class="intervalsAndTime">
+    <div class="intervalView" id="interval" ></div>
+
+    <div class="timeView" id="app"></div>
+</div>
+
+
+<script>
+
+const app = document.getElementById('app');
+const round = document.getElementById('interval')
+let seconds = 1;
+let timer = null;
+
+
+function startTimer(){
+    if (timer === null){
+    timer = setInterval(countTime, 1000)}
+
+}
+
+function stopTimer(){
+    clearInterval(timer);
+    timer = null;
+
+}
+
+function countTime(){
+    app.innerHTML = seconds;
+    seconds++;
+}
+
+function setRound(){
+    const timer = setInterval(countTime, 1000)
+    round.innerHTML += `<ol>${seconds} sekunder</ol>`;
+    clearInterval(timer);
+    timer = null;
+    
+}
+
+function resetTime(){
+    stopTimer();
+    seconds = 0;
+    app.innerHTML = 0;
+    round.innerHTML = "";
+    
+}
+
+
+
+</script>
+
+</body>
+</html>
